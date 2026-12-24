@@ -14,7 +14,7 @@ export interface TicketAttachment {
   id: string
   name: string
   size: number
-  type: 'pdf' | 'image' | 'document' | 'other'
+  type: 'pdf' | 'image' | 'video' | 'document' | 'other'
   url: string
   thumbnailUrl?: string
 }

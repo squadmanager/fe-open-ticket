@@ -1,8 +1,9 @@
 import type { Ticket, TicketDepartment, TicketPriority, TicketStatus } from '~/types/ticket'
 
-export function mapAttachmentType(mimeType: string): 'pdf' | 'image' | 'document' | 'other' {
+export function mapAttachmentType(mimeType: string): 'pdf' | 'image' | 'video' | 'document' | 'other' {
   if (mimeType === 'application/pdf') return 'pdf'
   if (mimeType?.startsWith('image/')) return 'image'
+  if (mimeType === 'video/mp4') return 'video'
   return 'other'
 }
 

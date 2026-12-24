@@ -161,21 +161,27 @@ function addFiles(newFiles: File[]) {
     "image/gif",
     "image/webp",
     "application/pdf",
+    "video/mp4",
   ];
-  const maxSize = 5 * 1024 * 1024;
+  const maxImagePdfSize = 5 * 1024 * 1024;
+  const maxVideoSize = 25 * 1024 * 1024;
 
   for (const file of newFiles) {
     if (!validTypes.includes(file.type)) {
       fileAlertState.icon = "warning";
       fileAlertState.title = "Invalid File";
-      fileAlertState.text = "Only image and PDF files are allowed";
+      fileAlertState.text = "Only image, PDF, and MP4 video files are allowed";
       fileAlertState.isOpen = true;
       continue;
     }
+    const isVideo = file.type === "video/mp4";
+    const maxSize = isVideo ? maxVideoSize : maxImagePdfSize;
     if (file.size > maxSize) {
       fileAlertState.icon = "warning";
       fileAlertState.title = "File Too Large";
-      fileAlertState.text = "Maximum file size is 5MB";
+      fileAlertState.text = isVideo
+        ? "Maximum video file size is 25MB"
+        : "Maximum file size is 5MB";
       fileAlertState.isOpen = true;
       continue;
     }
@@ -210,6 +216,7 @@ function formatFileSize(bytes: number): string {
 function getFileIcon(type: string) {
   if (type.startsWith("image/")) return "🖼️";
   if (type === "application/pdf") return "📄";
+  if (type === "video/mp4") return "🎬";
   return "📎";
 }
 
@@ -430,6 +437,9 @@ watch(
                   <span v-else-if="file.type === 'pdf'" class="text-lg"
                     >📄</span
                   >
+                  <span v-else-if="file.type === 'video'" class="text-lg"
+                    >🎬</span
+                  >
                   <span v-else class="text-lg">📎</span>
                   <div class="flex-1 min-w-0">
                     <p class="text-sm font-medium text-gray-700 truncate">
@@ -515,7 +525,7 @@ watch(
                   or drag and drop
                 </p>
                 <p class="text-xs text-gray-400">
-                  Image or PDF (max. 5MB, max. 5 files)
+                  Image/PDF (max. 5MB) or MP4 video (max. 25MB), max. 5 files
                 </p>
               </div>
 
@@ -523,7 +533,7 @@ watch(
                 ref="fileInputRef"
                 type="file"
                 multiple
-                accept="image/*,.pdf"
+                accept="image/*,.pdf,video/mp4,.mp4"
                 class="hidden"
                 @change="handleFileSelect"
               />
