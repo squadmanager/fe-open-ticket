@@ -55,7 +55,7 @@ function handleClose() {
           <!-- Body -->
           <div class="px-6 py-5">
             <p class="text-sm text-gray-500 mb-4">
-              Apakah Anda yakin ingin reject ticket ini?
+              Are you sure you want to reject this ticket?
             </p>
 
             <!-- Reason (Optional) -->
@@ -66,7 +66,7 @@ function handleClose() {
               <textarea
                 v-model="reason"
                 rows="3"
-                placeholder="Masukkan alasan rejection (opsional)"
+                placeholder="Enter rejection reason (optional)"
                 class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-red-500 transition-colors resize-none"
               />
             </div>

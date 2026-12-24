@@ -73,11 +73,11 @@ function handleFileSelect(event: Event) {
 function setAvatar(file: File) {
   const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp']
   if (!validTypes.includes(file.type)) {
-    errorMessage.value = 'Hanya file Image yang diperbolehkan (PNG, JPG, GIF, WebP)'
+    errorMessage.value = 'Only image files are allowed (PNG, JPG, GIF, WebP)'
     return
   }
   if (file.size > 2 * 1024 * 1024) {
-    errorMessage.value = 'Ukuran file maksimal 2MB'
+    errorMessage.value = 'Maximum file size is 2MB'
     return
   }
   errorMessage.value = ''
@@ -140,7 +140,7 @@ async function handleSubmit() {
       emit('close')
     }, 1500)
   } else {
-    errorMessage.value = result.error || 'Gagal update profile'
+    errorMessage.value = result.error || 'Failed to update profile'
   }
 }
 
@@ -184,7 +184,7 @@ watch(() => props.isOpen, (val) => {
           <div class="px-6 py-5 overflow-y-auto max-h-[calc(90vh-140px)]">
             <!-- Avatar -->
             <div class="mb-5">
-              <label class="block text-sm font-medium text-gray-700 mb-2">Foto Profil</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Profile Photo</label>
               <div class="flex items-center gap-4">
                 <!-- Avatar Preview -->
                 <div
@@ -215,16 +215,16 @@ watch(() => props.isOpen, (val) => {
                     ]"
                   >
                     <p class="text-xs text-gray-600">
-                      <span class="text-[#E8B86D] font-medium">Click</span> atau drag & drop
+                      <span class="text-[#E8B86D] font-medium">Click</span> or drag & drop
                     </p>
-                    <p class="text-xs text-gray-400 mt-0.5">PNG, JPG, GIF, WebP (maks. 2MB)</p>
+                    <p class="text-xs text-gray-400 mt-0.5">PNG, JPG, GIF, WebP (max. 2MB)</p>
                   </div>
                   <button
                     v-if="avatarFile"
                     @click="removeAvatar"
                     class="mt-2 text-xs text-red-500 hover:text-red-600"
                   >
-                    Hapus foto
+                    Remove photo
                   </button>
                 </div>
 
@@ -246,7 +246,7 @@ watch(() => props.isOpen, (val) => {
               <input
                 v-model="form.full_name"
                 type="text"
-                placeholder="Masukkan nama lengkap"
+                placeholder="Enter full name"
                 class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#E8B86D] transition-colors"
               />
             </div>
@@ -254,32 +254,32 @@ watch(() => props.isOpen, (val) => {
             <!-- Password -->
             <div class="mb-4">
               <label class="block text-sm font-medium text-gray-700 mb-2">
-                Password <span class="text-gray-400 text-xs">(kosongkan jika tidak ingin mengubah)</span>
+                Password <span class="text-gray-400 text-xs">(leave blank to keep current)</span>
               </label>
               <input
                 v-model="form.password"
                 type="password"
-                placeholder="Masukkan password baru"
+                placeholder="Enter new password"
                 class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#E8B86D] transition-colors"
               />
               <p v-if="form.password && form.password.length < 6" class="mt-1 text-xs text-red-500">
-                Minimal 6 karakter
+                Minimum 6 characters
               </p>
             </div>
 
             <!-- Confirm Password -->
             <div v-if="form.password" class="mb-4">
               <label class="block text-sm font-medium text-gray-700 mb-2">
-                Konfirmasi Password <span class="text-red-500">*</span>
+                Confirm Password <span class="text-red-500">*</span>
               </label>
               <input
                 v-model="form.password_confirmation"
                 type="password"
-                placeholder="Ulangi password baru"
+                placeholder="Re-enter new password"
                 class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#E8B86D] transition-colors"
               />
               <p v-if="form.password_confirmation && form.password !== form.password_confirmation" class="mt-1 text-xs text-red-500">
-                Password tidak cocok
+                Passwords do not match
               </p>
             </div>
 
@@ -305,7 +305,7 @@ watch(() => props.isOpen, (val) => {
               :disabled="!isFormValid || isLoading"
               class="px-5 py-2.5 text-sm font-medium text-white bg-[#E8B86D] rounded-xl hover:bg-[#d4a35a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {{ isLoading ? 'Menyimpan...' : 'Simpan' }}
+              {{ isLoading ? 'Saving...' : 'Save' }}
             </button>
           </div>
         </div>
@@ -316,8 +316,8 @@ watch(() => props.isOpen, (val) => {
   <BaseAppAlertModal
     :is-open="isSuccess"
     icon="success"
-    title="Berhasil"
-    text="Profile berhasil diupdate"
+    title="Success"
+    text="Profile updated successfully"
     :auto-close="1500"
     @close="isSuccess = false"
   />

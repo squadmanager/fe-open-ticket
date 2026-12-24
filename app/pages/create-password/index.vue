@@ -28,19 +28,19 @@ async function handleCreatePassword() {
   error.value = "";
 
   if (!pendingUsername.value) {
-    error.value = "Username tidak ditemukan, silakan login ulang";
+    error.value = "Username not found, please sign in again";
     loading.value = false;
     return;
   }
 
   if (form.password.length < 8) {
-    error.value = "Password minimal 8 karakter";
+    error.value = "Password must be at least 8 characters";
     loading.value = false;
     return;
   }
 
   if (form.password !== form.confirmPassword) {
-    error.value = "Konfirmasi password tidak cocok";
+    error.value = "Password confirmation does not match";
     loading.value = false;
     return;
   }
@@ -54,7 +54,7 @@ async function handleCreatePassword() {
   if (result.success) {
     navigateTo(isSuperadmin.value ? "/dashboard" : "/user/open-ticket");
   } else {
-    error.value = result.error || "Gagal membuat password";
+    error.value = result.error || "Failed to create password";
   }
 
   loading.value = false;
@@ -68,10 +68,10 @@ async function handleCreatePassword() {
     <!-- Header -->
     <div class="text-center mb-8">
       <h1 class="text-2xl font-bold text-gray-900 mb-2">
-        Buat Password
+        Create Password
       </h1>
       <p class="text-sm text-gray-500 leading-relaxed">
-        Buat password baru untuk akun Anda
+        Create a new password for your account
       </p>
     </div>
 
@@ -100,26 +100,26 @@ async function handleCreatePassword() {
         <input
           v-model="form.password"
           type="password"
-          placeholder="Masukkan password baru"
+          placeholder="Enter new password"
           class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#E8B86D] focus:border-transparent"
         />
       </div>
 
       <div class="mb-6">
         <label class="block text-sm font-medium text-gray-700 mb-1.5">
-          Konfirmasi Password
+          Confirm Password
         </label>
         <input
           v-model="form.confirmPassword"
           type="password"
-          placeholder="Ulangi password baru"
+          placeholder="Re-enter new password"
           class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#E8B86D] focus:border-transparent"
         />
       </div>
 
       <!-- Submit Button -->
       <BaseButton type="submit" variant="primary" block :loading="loading">
-        Buat Password
+        Create Password
       </BaseButton>
     </form>
   </div>

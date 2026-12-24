@@ -34,8 +34,8 @@ async function handleCreateTicket(data: {
   } catch (error) {
     console.error('Failed to create ticket:', error);
     alertState.icon = 'error';
-    alertState.title = 'Gagal';
-    alertState.text = 'Gagal membuat ticket.';
+    alertState.title = 'Failed';
+    alertState.text = 'Failed to create ticket.';
     alertState.isOpen = true;
   } finally {
     isSubmitting.value = false;
@@ -86,7 +86,7 @@ watch(() => selectedTicket.value, (newVal) => {
               d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
             />
           </svg>
-          <p class="text-gray-500 text-sm">Pilih tiket untuk melihat detail</p>
+          <p class="text-gray-500 text-sm">Select a ticket to view details</p>
         </div>
       </div>
     </div>

@@ -26,7 +26,7 @@ async function handleLogin() {
       navigateTo(isSuperadmin.value ? "/dashboard" : "/user/open-ticket");
     }
   } else {
-    error.value = result.error || "Username atau password salah";
+    error.value = result.error || "Invalid username or password";
   }
 
   loading.value = false;
@@ -45,10 +45,10 @@ async function handleLogin() {
         class="w-16 h-16 object-contain mx-auto mb-4"
       />
       <h1 class="text-2xl font-bold text-gray-900 mb-2">
-        Selamat Datang di Layanan Support
+        Welcome to Support Service
       </h1>
       <p class="text-sm text-gray-500 leading-relaxed">
-        Silakan masuk untuk mengakses tiket support Anda
+        Please sign in to access your support tickets
       </p>
     </div>
 
@@ -97,8 +97,8 @@ async function handleLogin() {
           />
         </svg>
         <p class="text-xs text-gray-500 leading-relaxed">
-          Belum punya akun? Gunakan akun My Mazabuta, Urbana, atau Serva untuk
-          masuk.
+          Don't have an account yet? Use your My Mazabuta, Urbana, or Serva
+          account to sign in.
         </p>
       </div>
     </div>

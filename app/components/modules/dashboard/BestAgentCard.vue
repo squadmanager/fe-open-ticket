@@ -25,7 +25,7 @@ const props = defineProps<Props>()
 
     <!-- No Agent State -->
     <div v-if="!agent" class="relative z-10 flex items-center justify-center h-full">
-      <p class="text-gray-400 text-sm">Belum ada data</p>
+      <p class="text-gray-400 text-sm">No data yet</p>
     </div>
 
     <template v-else>
@@ -56,7 +56,7 @@ const props = defineProps<Props>()
         <div>
           <div class="flex items-baseline gap-2">
             <span class="text-2xl font-bold">{{ agent.tickets_created }}</span>
-            <span class="text-sm text-gray-300">Pengajuan Ticket</span>
+            <span class="text-sm text-gray-300">Tickets Submitted</span>
           </div>
         </div>
       </div>

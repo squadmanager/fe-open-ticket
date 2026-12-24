@@ -57,7 +57,7 @@ async function handleCreateTicket(data: { title: string; description: string; pr
     await resetAndFetch()
   } catch (error) {
     console.error('Failed to create ticket:', error)
-    showAlert('error', 'Gagal', 'Gagal membuat ticket.')
+    showAlert('error', 'Failed', 'Failed to create ticket.')
   } finally {
     isSubmitting.value = false
   }
@@ -81,10 +81,10 @@ async function confirmDelete() {
   isConfirmOpen.value = false
   try {
     await deleteTicket(deleteTargetId.value)
-    showAlert('success', 'Berhasil', 'Ticket berhasil dihapus.')
+    showAlert('success', 'Success', 'Ticket deleted successfully.')
   } catch (error) {
     console.error('Failed to delete ticket:', error)
-    showAlert('error', 'Gagal', 'Gagal menghapus ticket.')
+    showAlert('error', 'Failed', 'Failed to delete ticket.')
   } finally {
     deleteTargetId.value = null
   }
@@ -100,7 +100,7 @@ async function handleUpdateTicket(data: { title: string; description: string; pr
     await resetAndFetch()
   } catch (error) {
     console.error('Failed to update ticket:', error)
-    showAlert('error', 'Gagal', 'Gagal mengupdate ticket.')
+    showAlert('error', 'Failed', 'Failed to update ticket.')
   } finally {
     isSubmitting.value = false
   }
@@ -203,7 +203,7 @@ onUnmounted(() => {
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
               </svg>
-              Buat Pengajuan
+              New Ticket
             </button>
           </div>
 
@@ -369,7 +369,7 @@ onUnmounted(() => {
               <h2 class="text-sm font-semibold text-gray-700">
                 My Open tickets ({{ openTicketCount }})
               </h2>
-              <span class="text-xs text-gray-400">· {{ tickets.length }} dari {{ total }}</span>
+              <span class="text-xs text-gray-400">· {{ tickets.length }} of {{ total }}</span>
             </div>
             <svg
               class="w-5 h-5 text-gray-400 transition-transform duration-200"
@@ -449,9 +449,9 @@ onUnmounted(() => {
         <!-- Confirm Delete Modal -->
         <BaseAppConfirmModal
           :is-open="isConfirmOpen"
-          title="Hapus Ticket?"
-          text="Ticket yang dihapus tidak dapat dikembalikan."
-          confirm-text="Ya, Hapus"
+          title="Delete Ticket?"
+          text="Deleted tickets cannot be restored."
+          confirm-text="Yes, Delete"
           variant="danger"
           @confirm="confirmDelete"
           @cancel="isConfirmOpen = false"
@@ -491,7 +491,7 @@ onUnmounted(() => {
               d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
             />
           </svg>
-          <p class="text-gray-500 text-sm">Pilih tiket untuk melihat detail</p>
+          <p class="text-gray-500 text-sm">Select a ticket to view details</p>
         </div>
       </div>
     </div>

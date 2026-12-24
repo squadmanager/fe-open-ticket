@@ -72,7 +72,7 @@ function getPercentage(count: number): string {
       v-if="total === 0"
       class="flex items-center justify-center py-10 text-gray-400 text-sm"
     >
-      Belum ada data
+      No data yet
     </div>
 
     <div

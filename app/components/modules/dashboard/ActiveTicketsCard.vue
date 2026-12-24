@@ -93,7 +93,7 @@ const dotCounts = computed(() => {
 
     <!-- Empty State -->
     <div v-if="tickets.length === 0" class="p-10 text-center text-gray-400 text-sm">
-      Belum ada ticket
+      No tickets yet
     </div>
 
     <!-- Ticket List -->

@@ -56,7 +56,7 @@ async function handleApprove(reason: string) {
     isApproveModalOpen.value = false
   } catch (error) {
     console.error('Failed to approve ticket:', error)
-    showAlert('error', 'Gagal', 'Gagal approve ticket.')
+    showAlert('error', 'Failed', 'Failed to approve ticket.')
   } finally {
     isProcessing.value = false
   }
@@ -70,7 +70,7 @@ async function handleReject(reason: string) {
     isRejectModalOpen.value = false
   } catch (error) {
     console.error('Failed to reject ticket:', error)
-    showAlert('error', 'Gagal', 'Gagal reject ticket.')
+    showAlert('error', 'Failed', 'Failed to reject ticket.')
   } finally {
     isProcessing.value = false
   }
@@ -82,10 +82,10 @@ async function handleClose() {
     await closeTicket(props.ticket.id)
     emit('closed')
     isCloseModalOpen.value = false
-    showAlert('success', 'Berhasil', 'Ticket berhasil ditutup.')
+    showAlert('success', 'Success', 'Ticket closed successfully.')
   } catch (error) {
     console.error('Failed to close ticket:', error)
-    showAlert('error', 'Gagal', 'Gagal menutup ticket.')
+    showAlert('error', 'Failed', 'Failed to close ticket.')
   } finally {
     isProcessing.value = false
   }
@@ -104,7 +104,7 @@ async function handleClose() {
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
-        Kembali
+        Back
       </button>
 
       <div class="flex items-start justify-between">
@@ -159,7 +159,7 @@ async function handleClose() {
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
           </svg>
           <div>
-            <p class="text-sm font-medium text-yellow-800">Alasan High Priority</p>
+            <p class="text-sm font-medium text-yellow-800">High Priority Reason</p>
             <p class="text-sm text-yellow-700 mt-0.5">{{ ticket.reasonHighPriority }}</p>
           </div>
         </div>
@@ -177,7 +177,7 @@ async function handleClose() {
           </svg>
           <div>
             <p class="text-sm font-medium" :class="ticket.status === 'rejected' ? 'text-red-800' : 'text-green-800'">
-              {{ ticket.status === 'rejected' ? 'Alasan Penolakan' : 'Alasan Approval' }}
+              {{ ticket.status === 'rejected' ? 'Rejection Reason' : 'Approval Reason' }}
             </p>
             <p class="text-sm mt-0.5" :class="ticket.status === 'rejected' ? 'text-red-700' : 'text-green-700'">{{ ticket.reasonApproval }}</p>
           </div>
@@ -192,7 +192,7 @@ async function handleClose() {
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
-        <span>Disetujui pada: {{ formatApprovalDate(ticket.dateTimeApproval) }}</span>
+        <span>Approved on: {{ formatApprovalDate(ticket.dateTimeApproval) }}</span>
       </div>
     </div>
 
@@ -200,13 +200,13 @@ async function handleClose() {
     <div class="flex-1 overflow-y-auto px-0 py-4 md:p-6 bg-gray-50">
       <!-- Description -->
       <div v-if="ticket.description" class="bg-white rounded-xl p-6 shadow-sm mb-4">
-        <h3 class="text-sm font-semibold text-gray-700 mb-2">Deskripsi</h3>
+        <h3 class="text-sm font-semibold text-gray-700 mb-2">Description</h3>
         <p class="text-sm text-gray-600 whitespace-pre-wrap">{{ ticket.description }}</p>
       </div>
 
       <!-- Ticket Attachments -->
       <div v-if="ticket.attachments && ticket.attachments.length > 0" class="bg-white rounded-xl p-6 shadow-sm mb-4">
-        <h3 class="text-sm font-semibold text-gray-700 mb-2">Lampiran</h3>
+        <h3 class="text-sm font-semibold text-gray-700 mb-2">Attachments</h3>
         <ModulesTicketAttachments :attachments="ticket.attachments" />
       </div>
 
@@ -237,10 +237,10 @@ async function handleClose() {
 
     <BaseAppConfirmModal
       :is-open="isCloseModalOpen"
-      title="Tutup Ticket"
-      text="Apakah Anda yakin ingin menutup ticket ini?"
-      confirm-text="Ya, Tutup"
-      cancel-text="Batal"
+      title="Close Ticket"
+      text="Are you sure you want to close this ticket?"
+      confirm-text="Yes, Close"
+      cancel-text="Cancel"
       variant="warning"
       @confirm="handleClose"
       @cancel="isCloseModalOpen = false"

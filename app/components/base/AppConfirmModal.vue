@@ -9,10 +9,10 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  title: 'Konfirmasi',
+  title: 'Confirm',
   text: '',
-  confirmText: 'Ya, Hapus',
-  cancelText: 'Batal',
+  confirmText: 'Yes, Delete',
+  cancelText: 'Cancel',
   variant: 'danger',
 })
 

@@ -58,7 +58,7 @@ function handleLogout() {
         alt="Logo"
         class="w-8 h-8 md:w-10 md:h-10 object-contain"
       />
-      <span class="text-base md:text-lg font-bold text-gray-900 hidden sm:block">Layanan Support</span>
+      <span class="text-base md:text-lg font-bold text-gray-900 hidden sm:block">Support Service</span>
     </div>
 
     <!-- Right: User Dropdown -->

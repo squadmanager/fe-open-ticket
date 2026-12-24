@@ -26,7 +26,7 @@ const firstMessage = computed(() => props.ticket.messages[0])
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
-        Kembali
+        Back
       </button>
 
       <div class="flex items-center gap-3 mb-1">
@@ -48,7 +48,7 @@ const firstMessage = computed(() => props.ticket.messages[0])
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
           </svg>
           <div>
-            <p class="text-sm font-medium text-yellow-800">Alasan High Priority</p>
+            <p class="text-sm font-medium text-yellow-800">High Priority Reason</p>
             <p class="text-sm text-yellow-700 mt-0.5">{{ ticket.reasonHighPriority }}</p>
           </div>
         </div>
@@ -66,7 +66,7 @@ const firstMessage = computed(() => props.ticket.messages[0])
           </svg>
           <div>
             <p class="text-sm font-medium" :class="ticket.status === 'rejected' ? 'text-red-800' : 'text-green-800'">
-              {{ ticket.status === 'rejected' ? 'Alasan Penolakan' : 'Alasan Approval' }}
+              {{ ticket.status === 'rejected' ? 'Rejection Reason' : 'Approval Reason' }}
             </p>
             <p class="text-sm mt-0.5" :class="ticket.status === 'rejected' ? 'text-red-700' : 'text-green-700'">{{ ticket.reasonApproval }}</p>
           </div>
@@ -78,13 +78,13 @@ const firstMessage = computed(() => props.ticket.messages[0])
     <div class="flex-1 overflow-y-auto px-0 py-4 md:p-6 bg-gray-50">
       <!-- Description -->
       <div v-if="ticket.description" class="bg-white rounded-xl p-6 shadow-sm mb-4">
-        <h3 class="text-sm font-semibold text-gray-700 mb-2">Deskripsi</h3>
+        <h3 class="text-sm font-semibold text-gray-700 mb-2">Description</h3>
         <p class="text-sm text-gray-600 whitespace-pre-wrap">{{ ticket.description }}</p>
       </div>
 
       <!-- Ticket Attachments -->
       <div v-if="ticket.attachments && ticket.attachments.length > 0" class="bg-white rounded-xl p-6 shadow-sm mb-4">
-        <h3 class="text-sm font-semibold text-gray-700 mb-2">Lampiran</h3>
+        <h3 class="text-sm font-semibold text-gray-700 mb-2">Attachments</h3>
         <ModulesTicketAttachments :attachments="ticket.attachments" />
       </div>
 

@@ -127,22 +127,22 @@ function addFiles(newFiles: File[]) {
   for (const file of newFiles) {
     if (!validTypes.includes(file.type)) {
       fileAlertState.icon = "warning";
-      fileAlertState.title = "File tidak valid";
-      fileAlertState.text = "Hanya file Image dan PDF yang diperbolehkan";
+      fileAlertState.title = "Invalid File";
+      fileAlertState.text = "Only image and PDF files are allowed";
       fileAlertState.isOpen = true;
       continue;
     }
     if (file.size > maxSize) {
       fileAlertState.icon = "warning";
-      fileAlertState.title = "File terlalu besar";
-      fileAlertState.text = "Ukuran file maksimal 5MB";
+      fileAlertState.title = "File Too Large";
+      fileAlertState.text = "Maximum file size is 5MB";
       fileAlertState.isOpen = true;
       continue;
     }
     if (attachments.value.length >= 5) {
       fileAlertState.icon = "warning";
-      fileAlertState.title = "Batas file";
-      fileAlertState.text = "Maksimal 5 file";
+      fileAlertState.title = "File Limit";
+      fileAlertState.text = "Maximum 5 files allowed";
       fileAlertState.isOpen = true;
       break;
     }
@@ -227,7 +227,7 @@ watch(
             class="flex items-center justify-between px-6 py-4 border-b border-gray-100"
           >
             <h2 class="text-lg font-bold text-gray-900">
-              Buat Pengajuan Ticket
+              Create New Ticket
             </h2>
             <button
               @click="handleClose"
@@ -254,13 +254,13 @@ watch(
             <!-- App -->
             <div class="mb-5">
               <label class="block text-sm font-medium text-gray-700 mb-2">
-                Aplikasi <span class="text-red-500">*</span>
+                Application <span class="text-red-500">*</span>
               </label>
               <select
                 v-model="form.appId"
                 class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#E8B86D] transition-colors bg-white"
               >
-                <option :value="0" disabled>Select Aplikasi</option>
+                <option :value="0" disabled>Select Application</option>
                 <option v-for="app in apps" :key="app.id" :value="app.id">
                   {{ app.name }}
                 </option>
@@ -292,7 +292,7 @@ watch(
                 <input
                   v-model="form.highPriorityReason"
                   type="text"
-                  placeholder="Alasan kenapa ticket ini high priority"
+                  placeholder="Reason why this ticket is high priority"
                   class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#E8B86D] transition-colors"
                 />
                 <p
@@ -302,7 +302,7 @@ watch(
                   "
                   class="mt-1 text-xs text-red-500"
                 >
-                  Wajib diisi untuk high priority
+                  Required for high priority
                 </p>
               </div>
             </Transition>
@@ -315,14 +315,14 @@ watch(
               <input
                 v-model="form.title"
                 type="text"
-                placeholder="Masukkan judul ticket"
+                placeholder="Enter ticket title"
                 class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#E8B86D] transition-colors"
               />
               <p
                 v-if="form.title && form.title.length < 5"
                 class="mt-1 text-xs text-red-500"
               >
-                Minimal 5 karakter
+                Minimum 5 characters
               </p>
             </div>
 
@@ -334,14 +334,14 @@ watch(
               <textarea
                 v-model="form.description"
                 rows="4"
-                placeholder="Deskripsikan masalah Anda..."
+                placeholder="Describe your issue..."
                 class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#E8B86D] transition-colors resize-none bg-white"
               />
               <p
                 v-if="form.description && form.description.length < 10"
                 class="mt-1 text-xs text-red-500"
               >
-                Minimal 10 karakter
+                Minimum 10 characters
               </p>
             </div>
 
@@ -384,7 +384,7 @@ watch(
                   or drag and drop
                 </p>
                 <p class="text-xs text-gray-400">
-                  Image atau PDF (maks. 5MB, maks. 5 file)
+                  Image or PDF (max. 5MB, max. 5 files)
                 </p>
               </div>
 
@@ -471,7 +471,7 @@ watch(
                   d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                 />
               </svg>
-              {{ isSubmitting ? "Mengirim..." : "Submit" }}
+              {{ isSubmitting ? "Submitting..." : "Submit" }}
             </button>
           </div>
         </div>

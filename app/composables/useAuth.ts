@@ -71,7 +71,7 @@ export function useAuth() {
       return { success: false, error: response.message }
     } catch (err: any) {
       const data = err?.data
-      return { success: false, error: data?.message || 'Terjadi kesalahan, silakan coba lagi' }
+      return { success: false, error: data?.message || 'Something went wrong, please try again' }
     }
   }
 
@@ -104,7 +104,7 @@ export function useAuth() {
       return { success: false, error: response.message }
     } catch (err: any) {
       const data = err?.data
-      return { success: false, error: data?.message || 'Terjadi kesalahan, silakan coba lagi' }
+      return { success: false, error: data?.message || 'Something went wrong, please try again' }
     }
   }
 
@@ -164,7 +164,7 @@ export function useAuth() {
       return { success: false, error: response.message }
     } catch (err: any) {
       const data = err?.data
-      return { success: false, error: data?.message || 'Gagal update profile' }
+      return { success: false, error: data?.message || 'Failed to update profile' }
     }
   }
 
