@@ -1,0 +1,128 @@
+name: Build & Deploy fe-open-ticket
+
+on:
+  push:
+    branches:
+      - production
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-fe-open-ticket-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26.x'
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build Nuxt (.output)
+        env:
+          NODE_OPTIONS: '--max-old-space-size=4096'
+          NUXT_TELEMETRY_DISABLED: '1'
+          NUXT_PUBLIC_API_BASE: ${{ vars.NUXT_PUBLIC_API_BASE }}
+        run: yarn build
+
+      - name: Package build output
+        run: tar -czf output.tar.gz .output
+
+      - name: Deploy artifact to CyberPanel VPS via SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/home/open-ticket.squadmanager.id/fe-open-ticket' }}
+          PM2_APP_NAME: ${{ vars.PM2_APP_NAME || 'fe-open-ticket' }}
+          APP_PORT: ${{ vars.APP_PORT || '3001' }}
+          NUXT_PUBLIC_API_BASE: ${{ vars.NUXT_PUBLIC_API_BASE }}
+        run: |
+          set -euo pipefail
+
+          : "${DEPLOY_HOST:?Secret DEPLOY_HOST wajib diisi}"
+          : "${DEPLOY_USER:?Secret DEPLOY_USER wajib diisi}"
+          : "${DEPLOY_SSH_KEY:?Secret DEPLOY_SSH_KEY wajib diisi}"
+          : "${DEPLOY_PATH:?Variable DEPLOY_PATH wajib diisi}"
+          : "${PM2_APP_NAME:?Variable PM2_APP_NAME wajib diisi}"
+          : "${APP_PORT:?Variable APP_PORT wajib diisi}"
+
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+
+          RELEASE_DIR="$DEPLOY_PATH/releases/$GITHUB_SHA"
+          ssh -i ~/.ssh/deploy_key -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" "mkdir -p '$RELEASE_DIR'"
+          scp -i ~/.ssh/deploy_key -P "$DEPLOY_PORT" output.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:$RELEASE_DIR/output.tar.gz"
+
+          ssh -i ~/.ssh/deploy_key -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" bash -s \
+            "$DEPLOY_PATH" "$RELEASE_DIR" "$PM2_APP_NAME" "$APP_PORT" "$NUXT_PUBLIC_API_BASE" <<'EOF'
+            set -euo pipefail
+            DEPLOY_PATH="$1"
+            RELEASE_DIR="$2"
+            PM2_APP_NAME="$3"
+            APP_PORT="$4"
+            NUXT_PUBLIC_API_BASE="$5"
+
+            # Load nvm untuk non-interactive SSH (nvm.sh tidak aman dengan set -u)
+            export NVM_DIR="$HOME/.nvm"
+            if [ -s "$NVM_DIR/nvm.sh" ]; then
+              set +u
+              . "$NVM_DIR/nvm.sh"
+              set -u
+            fi
+
+            command -v node >/dev/null 2>&1 || { echo "node tidak ditemukan di PATH"; exit 1; }
+            command -v pm2 >/dev/null 2>&1 || { echo "pm2 tidak ditemukan di PATH"; exit 1; }
+
+            tar -xzf "$RELEASE_DIR/output.tar.gz" -C "$RELEASE_DIR"
+            rm -f "$RELEASE_DIR/output.tar.gz"
+            ln -sfn "$RELEASE_DIR/.output" "$DEPLOY_PATH/current"
+
+            export NODE_ENV=production
+            export HOST=127.0.0.1
+            export PORT="$APP_PORT"
+            if [ -n "$NUXT_PUBLIC_API_BASE" ]; then
+              export NUXT_PUBLIC_API_BASE
+            else
+              unset NUXT_PUBLIC_API_BASE || true
+            fi
+
+            pm2 ping >/dev/null 2>&1 || true
+
+            TARGET_SCRIPT="$DEPLOY_PATH/current/server/index.mjs"
+            CURRENT_SCRIPT="$(pm2 jlist | node -e '
+              const raw = require("fs").readFileSync(0, "utf8");
+              const start = raw.indexOf("[");
+              if (start === -1) process.exit(0);
+              const list = JSON.parse(raw.slice(start));
+              const app = list.find((a) => a.name === process.argv[1]);
+              if (app?.pm2_env?.pm_exec_path) process.stdout.write(app.pm2_env.pm_exec_path);
+            ' "$PM2_APP_NAME")"
+
+            if [ "$CURRENT_SCRIPT" = "$TARGET_SCRIPT" ]; then
+              pm2 restart "$PM2_APP_NAME" --update-env
+            else
+              if [ -n "$CURRENT_SCRIPT" ]; then
+                pm2 delete "$PM2_APP_NAME"
+              fi
+              pm2 start "$TARGET_SCRIPT" --name "$PM2_APP_NAME" --cwd "$DEPLOY_PATH/current" --update-env
+            fi
+
+            pm2 save
+
+            # Simpan 5 rilis terbaru untuk rollback cepat
+            cd "$DEPLOY_PATH/releases"
+            ls -1dt */ | tail -n +6 | xargs -r rm -rf
+          EOF

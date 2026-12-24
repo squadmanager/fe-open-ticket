@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { User } from '~/types/auth'
-
 interface Props {
   isOpen: boolean
 }
@@ -21,6 +19,14 @@ const form = reactive({
 
 const avatarFile = ref<File | null>(null)
 const avatarPreview = ref<string | null>(null)
+let avatarBlobUrl: string | null = null
+
+function revokeAvatarBlobUrl() {
+  if (avatarBlobUrl) {
+    URL.revokeObjectURL(avatarBlobUrl)
+    avatarBlobUrl = null
+  }
+}
 const fileInputRef = ref<HTMLInputElement | null>(null)
 const isDragging = ref(false)
 const isLoading = ref(false)
@@ -46,6 +52,7 @@ const userInitials = computed(() => {
 
 function fillForm() {
   if (user.value) {
+    revokeAvatarBlobUrl()
     form.full_name = user.value.name
     form.password = ''
     form.password_confirmation = ''
@@ -74,8 +81,10 @@ function setAvatar(file: File) {
     return
   }
   errorMessage.value = ''
+  revokeAvatarBlobUrl()
   avatarFile.value = file
-  avatarPreview.value = URL.createObjectURL(file)
+  avatarBlobUrl = URL.createObjectURL(file)
+  avatarPreview.value = avatarBlobUrl
 }
 
 function handleDragOver(event: DragEvent) {
@@ -100,9 +109,14 @@ function triggerFileInput() {
 }
 
 function removeAvatar() {
+  revokeAvatarBlobUrl()
   avatarFile.value = null
   avatarPreview.value = user.value?.avatar || null
 }
+
+onUnmounted(() => {
+  revokeAvatarBlobUrl()
+})
 
 async function handleSubmit() {
   if (!isFormValid.value || isLoading.value) return

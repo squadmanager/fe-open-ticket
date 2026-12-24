@@ -43,8 +43,8 @@ const { formatRelativeTime } = useTickets()
 
         <p class="text-xs text-gray-400 font-mono mb-1.5">{{ ticket.code }}</p>
 
-        <p class="text-sm text-gray-500 mb-2">
-          {{ ticket.subject }}
+        <p v-if="ticket.description" class="text-sm text-gray-500 truncate mb-2">
+          {{ ticket.description }}
         </p>
 
         <!-- Badges -->

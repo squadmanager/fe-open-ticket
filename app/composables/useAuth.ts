@@ -1,4 +1,5 @@
 import { useAuthStore } from '~/stores/auth'
+import type { User } from '~/types/auth'
 
 interface LoginApiResponse {
   success: boolean

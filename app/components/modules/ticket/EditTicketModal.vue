@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useTicketApi } from "~/composables/useTicketApi";
 import { useAuthStore } from "~/stores/auth";
-import type { AppItem, PriorityItem } from "~/composables/useTicketApi";
+import type { PriorityItem } from "~/composables/useTicketApi";
 import type { Ticket } from "~/types/ticket";
 
 interface Props {
@@ -97,6 +97,8 @@ function fillForm() {
     form.title = props.ticket.subject;
     form.description = props.ticket.description || "";
     form.highPriorityReason = props.ticket.reasonHighPriority || "";
+    attachments.value = [];
+    removedAttachmentIds.value = [];
 
     const matchedPriority = priorities.value.find(
       (p) => p.name.toLowerCase() === props.ticket!.priority,
@@ -108,7 +110,7 @@ function fillForm() {
 }
 
 function handleSubmit() {
-  if (!isFormValid.value || !props.ticket) return;
+  if (!isFormValid.value || !props.ticket || props.isSubmitting) return;
   emit("submit", {
     title: form.title,
     description: form.description,
@@ -119,7 +121,6 @@ function handleSubmit() {
       .filter((a) => !removedAttachmentIds.value.includes(a.id))
       .map((a) => a.id),
   });
-  resetForm();
 }
 
 function removeExistingAttachment(id: string) {

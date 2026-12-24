@@ -123,7 +123,7 @@ onMounted(() => loadDashboard())
                 </div>
               </div>
             </div>
-            <div class="w-55 h-55 rounded-full bg-gray-200 animate-shimmer" />
+            <div class="w-72 h-72 rounded-full bg-gray-200 animate-shimmer flex-shrink-0" />
           </div>
         </div>
       </div>

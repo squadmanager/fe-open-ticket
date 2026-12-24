@@ -7,6 +7,7 @@ const isCollapsed = ref(false)
 const isCreateModalOpen = ref(false)
 const isEditModalOpen = ref(false)
 const isFilterOpen = ref(false)
+const filterRef = ref<HTMLElement | null>(null)
 const isSubmitting = ref(false)
 const editingTicket = ref<Ticket | null>(null)
 const isShowingDetail = ref(false)
@@ -142,13 +143,21 @@ watch(searchQuery, () => {
   }, 300)
 })
 
-// Infinity scroll
+// Infinity scroll & filter click outside
 const loadMoreTrigger = ref<HTMLElement | null>(null)
+let observer: IntersectionObserver | null = null
+
+function handleFilterClickOutside(event: MouseEvent) {
+  if (isFilterOpen.value && filterRef.value && !filterRef.value.contains(event.target as Node)) {
+    closeFilter()
+  }
+}
 
 onMounted(() => {
   resetAndFetch()
+  document.addEventListener('click', handleFilterClickOutside)
 
-  const observer = new IntersectionObserver(
+  observer = new IntersectionObserver(
     (entries) => {
       if (entries[0].isIntersecting && hasMore.value && !isLoading.value) {
         loadMore()
@@ -159,6 +168,18 @@ onMounted(() => {
 
   if (loadMoreTrigger.value) {
     observer.observe(loadMoreTrigger.value)
+  }
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleFilterClickOutside)
+  if (observer) {
+    observer.disconnect()
+    observer = null
+  }
+  if (searchDebounce) {
+    clearTimeout(searchDebounce)
+    searchDebounce = null
   }
 })
 </script>
@@ -211,7 +232,7 @@ onMounted(() => {
             </div>
 
             <!-- Filter Button -->
-            <div class="relative">
+            <div ref="filterRef" class="relative">
               <button
                 @click="toggleFilter"
                 class="p-2.5 border-2 rounded-xl transition-colors"

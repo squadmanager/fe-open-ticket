@@ -1,12 +1,6 @@
 import { useTicketsStore } from '~/stores/tickets'
 import { useTicketApi } from '~/composables/useTicketApi'
-import type { Ticket } from '~/types/ticket'
-
-function mapAttachmentType(mimeType: string): 'pdf' | 'image' | 'document' | 'other' {
-  if (mimeType === 'application/pdf') return 'pdf'
-  if (mimeType?.startsWith('image/')) return 'image'
-  return 'other'
-}
+import { mapApiTicket } from '~/utils/ticketMapper'
 
 export function useTickets() {
   const store = useTicketsStore()
@@ -172,7 +166,6 @@ export function useTickets() {
     const day = date.getDate()
     const suffix = getDaySuffix(day)
     const month = date.toLocaleDateString('en-US', { month: 'long' })
-    const year = date.getFullYear()
     const hours = date.getHours()
     const ampm = hours >= 12 ? 'pm' : 'am'
     const displayHours = hours % 12 || 12
@@ -212,84 +205,5 @@ export function useTickets() {
     formatFileSize,
     formatRelativeTime,
     formatMessageDate,
-  }
-}
-
-function mapApiTicket(apiTicket: any): Ticket {
-  const statusMap: Record<string, string> = {
-    'waiting_approval': 'waiting_approval',
-    'open': 'open',
-    'closed': 'closed',
-    'rejected': 'rejected',
-  }
-  const priorityMap: Record<string, string> = {
-    'low': 'low',
-    'medium': 'medium',
-    'high': 'high',
-  }
-  const departmentMap: Record<string, string> = {
-    'hr': 'hr',
-    'crm': 'crm',
-    'urbana': 'urbana',
-    'serva': 'serva',
-    'support': 'support',
-  }
-
-  return {
-    id: apiTicket.id,
-    code: apiTicket.code,
-    subject: apiTicket.subject,
-    description: apiTicket.description || '',
-    status: statusMap[apiTicket.status] || 'open',
-    priority: priorityMap[apiTicket.priority] || 'medium',
-    department: departmentMap[apiTicket.department] || 'crm',
-    customer: {
-      id: String(apiTicket.customer.id),
-      name: apiTicket.customer.name,
-      email: apiTicket.customer.username,
-      avatar: apiTicket.customer.avatar || undefined,
-      initials: apiTicket.customer.name
-        .split(' ')
-        .map((n: string) => n[0])
-        .join('')
-        .toUpperCase()
-        .slice(0, 2),
-    },
-    messages: (apiTicket.messages || []).map((msg: any) => ({
-      id: msg.id,
-      user: {
-        id: String(msg.user.id),
-        name: msg.user.name,
-        email: msg.user.username,
-        avatar: msg.user.avatar || undefined,
-        initials: msg.user.name
-          .split(' ')
-          .map((n: string) => n[0])
-          .join('')
-          .toUpperCase()
-          .slice(0, 2),
-      },
-      content: msg.content,
-      createdAt: msg.created_at,
-      attachments: (msg.attachments || []).map((att: any, idx: number) => ({
-        id: `${msg.id}-att-${idx}`,
-        name: att.name || `File ${idx + 1}`,
-        size: att.size || 0,
-        type: mapAttachmentType(att.type),
-        url: att.url || '#',
-      })),
-    })),
-    createdAt: apiTicket.created_at,
-    updatedAt: apiTicket.updated_at,
-    attachments: (apiTicket.attachments || []).map((att: any, idx: number) => ({
-      id: `ticket-att-${idx}`,
-      name: att.name || `File ${idx + 1}`,
-      size: att.size || 0,
-      type: mapAttachmentType(att.type),
-      url: att.url || '#',
-    })),
-    reasonHighPriority: apiTicket.reason_high_priority || null,
-    reasonApproval: apiTicket.reason_approval || null,
-    dateTimeApproval: apiTicket.date_time_approval || null,
   }
 }

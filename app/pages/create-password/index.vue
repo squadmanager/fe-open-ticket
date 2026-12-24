@@ -6,7 +6,7 @@ definePageMeta({
 });
 
 const store = useAuthStore();
-const { createPassword } = useAuth();
+const { createPassword, isSuperadmin } = useAuth();
 
 const form = reactive({
   password: "",
@@ -52,7 +52,7 @@ async function handleCreatePassword() {
   );
 
   if (result.success) {
-    navigateTo("/user/open-ticket");
+    navigateTo(isSuperadmin.value ? "/dashboard" : "/user/open-ticket");
   } else {
     error.value = result.error || "Gagal membuat password";
   }

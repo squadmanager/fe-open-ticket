@@ -40,15 +40,15 @@ export function useTicketApi() {
     page?: number
     per_page?: number
     search?: string
-    status?: string
-    priority?: string
+    status?: string | number
+    priority?: string | number
   }): Promise<TicketApiResponse> {
     const query = new URLSearchParams()
     if (params.page) query.set('page', String(params.page))
     if (params.per_page) query.set('per_page', String(params.per_page))
     if (params.search) query.set('search', params.search)
-    if (params.status) query.set('status', params.status)
-    if (params.priority) query.set('priority', params.priority)
+    if (params.status !== undefined && params.status !== '') query.set('status', String(params.status))
+    if (params.priority !== undefined && params.priority !== '') query.set('priority', String(params.priority))
 
     const response = await $fetch<TicketApiResponse>(`${API_BASE}/api/v1/tickets?${query.toString()}`, {
       headers: authHeaders.value,

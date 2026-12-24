@@ -91,7 +91,6 @@ function handleSubmit() {
     highPriorityReason: form.highPriorityReason,
     attachments: attachments.value,
   });
-  resetForm();
 }
 
 function resetForm() {

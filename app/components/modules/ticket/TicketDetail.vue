@@ -176,7 +176,9 @@ async function handleClose() {
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <div>
-            <p class="text-sm font-medium" :class="ticket.status === 'rejected' ? 'text-red-800' : 'text-green-800'">Alasan Approval</p>
+            <p class="text-sm font-medium" :class="ticket.status === 'rejected' ? 'text-red-800' : 'text-green-800'">
+              {{ ticket.status === 'rejected' ? 'Alasan Penolakan' : 'Alasan Approval' }}
+            </p>
             <p class="text-sm mt-0.5" :class="ticket.status === 'rejected' ? 'text-red-700' : 'text-green-700'">{{ ticket.reasonApproval }}</p>
           </div>
         </div>

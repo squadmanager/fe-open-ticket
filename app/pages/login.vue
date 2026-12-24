@@ -3,7 +3,7 @@ definePageMeta({
   layout: "auth",
 });
 
-const { login } = useAuth();
+const { login, isSuperadmin } = useAuth();
 
 const form = reactive({
   username: "",
@@ -23,7 +23,7 @@ async function handleLogin() {
     if (result.requiresPassword) {
       navigateTo("/create-password");
     } else {
-      navigateTo("/user/open-ticket");
+      navigateTo(isSuperadmin.value ? "/dashboard" : "/user/open-ticket");
     }
   } else {
     error.value = result.error || "Username atau password salah";

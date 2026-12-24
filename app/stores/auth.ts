@@ -4,7 +4,8 @@ import type { User } from '~/types/auth'
 function setCookie(name: string, value: string, days: number = 7) {
   if (import.meta.client) {
     const expires = new Date(Date.now() + days * 864e5).toUTCString()
-    document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`
+    const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+    document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax${secure}`
   }
 }
 
